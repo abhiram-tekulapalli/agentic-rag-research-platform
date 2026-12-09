@@ -25,7 +25,7 @@ The repository began as a Python experiment: a Semantic Scholar API client, scri
 
 Retrieval first selects passages relevant to a question. Those passages become the only evidence available to the synthesis step. A language model can then produce findings constrained to that evidence. The platform stores both the findings and the supporting text so the researcher can inspect where an answer came from.
 
-The default retrieval method is lexical, which works without downloading a model. Hybrid retrieval is an optional extension: embeddings find semantically related passages, and rank fusion combines those results with lexical matches. The pre-existing Chroma experiments remain useful for studying embeddings but are not the application's live storage layer.
+The default retrieval method is lexical, which works without downloading a model. Hybrid retrieval is an optional extension: embeddings find semantically related passages, and rank fusion combines those results with lexical matches. The original Chroma and embedding experiment scripts were removed in favour of the in-process store; they remain in git history and are not the application's live storage layer.
 
 ## What makes the workflow agentic
 
@@ -33,9 +33,9 @@ The controller manages a sequence of tool-backed research steps rather than maki
 
 ## Evidence quality
 
-The platform checks that a generated finding references a known citation ID and includes an exact quote present in its source excerpt. If a model response fails these checks, the entire response falls back to retrieved excerpts. It also makes evidence gaps and provider failures visible.
+The platform checks that a generated finding references a known citation ID and includes an exact quote present in its source excerpt. Findings that fail these checks are dropped individually and counted in a warning; if none survive, the report falls back to retrieved excerpts. It also makes evidence gaps and provider failures visible.
 
-These checks prevent fabricated source references and fabricated quotations within accepted findings. They do not verify entailment, source independence, methodological rigor, recency, or scientific truth. The current 'three sources' coverage check counts stored sources; two different pages may still repeat the same underlying study.
+These checks prevent fabricated source references and fabricated quotations within accepted findings. They do not verify entailment, source independence, methodological rigor, recency, or scientific truth. The current 'three sources' coverage check counts distinct sources among the retrieved evidence; two different pages may still repeat the same underlying study.
 
 ## Configuration still needed for full capabilities
 
@@ -48,7 +48,7 @@ These checks prevent fabricated source references and fabricated quotations with
 
 1. **Measure research quality:** build a representative labelled corpus, measure retrieval recall and citation entailment, assess abstention, and track latency/cost for actual research tasks.
 2. **Improve research depth:** full-paper parsing, structured literature comparisons, research-date filters, richer metadata, contradiction detection and better follow-up queries.
-3. **Improve ingestion:** OCR, table extraction, DOCX, per-document processing jobs, source versioning, and a deliberate import path for legacy Chroma data.
+3. **Improve ingestion:** OCR, table extraction, DOCX, per-document processing jobs, and source versioning.
 4. **Production operations:** authentication, tenant isolation, migrations, durable queue workers with cancellation/resume, request quotas, metrics, secret management, backups, and deployment hardening.
 5. **Advanced collaboration:** research projects, shared libraries, threaded follow-up questions, editable reports, bibliography formats and review workflows.
 
