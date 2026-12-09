@@ -10,5 +10,18 @@ __pycache__/
 # Ignore local environment variables and secret keys.
 .env
 
+# Ignore local SQLite databases outside the data directory.
+*.sqlite3
+*.db
+
 # Ignore operating-system files created by Windows.
 Thumbs.db
+.DS_Store
+
+.venv-platform/
+data/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+.coverage
+playwright-report/

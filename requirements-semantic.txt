@@ -1,0 +1,4 @@
+# Optional semantic retrieval and the original Chroma experiments.
+-r requirements.txt
+sentence-transformers>=5.7,<7
+chromadb>=1.5,<2

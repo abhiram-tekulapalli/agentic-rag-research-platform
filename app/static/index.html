@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="A research workspace for questions, evidence and cited reports.">
+  <title>Research Atlas — Follow the evidence</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c5145'/%3E%3Cpath d='M16 46L32 14l16 32M23 34h18' fill='none' stroke='%23f8f6ef' stroke-width='5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/styles.css"><script src="/static/app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="Research Atlas home"><span class="brand-mark">A</span><span>research<span class="brand-light">atlas</span></span></a>
+    <div class="workspace-label"><span class="workspace-dot"></span> PERSONAL WORKSPACE</div>
+    <nav aria-label="Main navigation">
+      <button class="nav-item active" data-view="research"><span>◎</span> Research desk <kbd>01</kbd></button>
+      <button class="nav-item" data-view="library"><span>▤</span> Source library <span id="nav-count" class="count">0</span></button>
+      <button class="nav-item" data-view="history"><span>◷</span> Saved research</button>
+    </nav>
+    <div class="sidebar-section">RECENT RESEARCH</div><div id="recent-list" class="recent-list"><p class="muted">Your next discovery starts here.</p></div>
+    <div class="sidebar-bottom"><span class="avatar">R</span><div>My workspace<small>Stored on this device</small></div><span class="local-indicator" title="Local workspace"></span></div>
+  </aside>
+  <div class="shell">
+    <header class="topbar"><div><span class="breadcrumb">Workspace</span><span class="slash">/</span><span id="page-label">Research desk</span></div><span id="connection" class="status-pill">Connecting…</span></header>
+    <main>
+      <section id="research-view" class="view">
+        <div class="page-intro"><div class="eyebrow"><span class="small-line"></span> FROM CURIOSITY TO CLARITY</div><h1>Follow the evidence.</h1><p>Bring your questions. Build on sources. Find what holds up.</p></div>
+        <div class="research-layout">
+          <div class="main-column">
+            <form id="research-form" class="question-card">
+              <div class="card-label"><span class="spark">✳</span> START AN INVESTIGATION <span class="mini-label">01 / ASK</span></div>
+              <label class="sr-only" for="question">Research question</label>
+              <textarea id="question" name="question" minlength="8" maxlength="1200" required placeholder="What would you like to understand?" rows="3"></textarea>
+              <div class="question-hint">A focused question makes for stronger research.</div>
+              <fieldset class="scope-field"><legend>Look for evidence in</legend><div class="segmented">
+                <label><input type="radio" name="mode" value="hybrid" checked><span>◉ &nbsp; Web + library</span></label>
+                <label><input type="radio" name="mode" value="web"><span>↗ &nbsp; Web only</span></label>
+                <label><input type="radio" name="mode" value="library"><span>▤ &nbsp; My documents</span></label>
+              </div></fieldset>
+              <p id="web-coverage" class="provider-note">Web discovery searches Wikipedia introductions by default.</p>
+              <details class="research-options"><summary>Research options</summary><label class="check-label"><input type="checkbox" id="include-papers"> Include Semantic Scholar paper abstracts</label><label for="source-select">Limit library to selected documents <span class="muted">(optional)</span></label><select id="source-select" multiple aria-describedby="source-help"></select><small id="source-help">Nothing selected uses your whole library. Ctrl/Cmd-click to select several.</small></details>
+              <div class="question-footer"><span id="mode-label"><span class="dot"></span> Evidence mode</span><button type="submit" class="primary" id="research-submit">Start research <span>↗</span></button></div>
+            </form>
+            <div id="suggestions" class="suggestions"><span>A PLACE TO START</span><button type="button" data-question="What are the strengths and limitations of retrieval-augmented generation?">RAG: strengths & limitations ↗</button><button type="button" data-question="How does federated learning protect data privacy, and what risks remain?">Privacy in federated learning ↗</button></div>
+            <section id="run-panel" class="run-panel hidden" aria-live="polite"></section>
+            <section id="report-panel" class="report-panel hidden" aria-live="polite"></section>
+            <section id="desk-empty" class="desk-empty"><div class="orbit"><span>✳</span></div><div><h2>Good research leaves a trail.</h2><p>Your findings, source excerpts, and research steps<br>will come together here.</p></div></section>
+          </div>
+          <aside class="context-column">
+            <section class="context-card"><div class="section-heading"><h2>Your source library</h2><span class="tiny-icon">▤</span></div><p>Give your research a starting point.</p><label class="upload-zone" id="desk-drop"><input type="file" id="desk-upload" accept=".pdf,.txt,.md" multiple><span class="upload-symbol">↥</span><strong>Add your documents</strong><span>Choose files or drop them here</span><small>PDF, TXT, MD · up to 10 MB each</small></label><div id="desk-sources"></div><button class="text-button" data-view="library">Manage sources <span>→</span></button></section>
+            <section class="process-card"><div class="eyebrow">THE RESEARCH PROCESS</div><ol><li><span>01</span><div><strong>Plan the investigation</strong><p>Turn your question into focused searches.</p></div></li><li><span>02</span><div><strong>Gather & assess</strong><p>Find relevant passages and check coverage.</p></div></li><li><span>03</span><div><strong>Connect every claim</strong><p>Keep citations and evidence within reach.</p></div></li></ol><div class="process-footer">Built for thoughtful, traceable research.</div></section>
+          </aside>
+        </div>
+      </section>
+      <section id="library-view" class="view hidden"><div class="page-intro"><div class="eyebrow">YOUR EVIDENCE BASE</div><h1>Source library.</h1><p>Documents you bring. Sources your research discovers.</p></div><div class="library-actions"><label class="secondary file-button">↥ Upload documents<input type="file" id="library-upload" accept=".pdf,.txt,.md" multiple></label><button class="secondary" id="add-note">+ Paste text</button><span id="library-total" class="muted"></span></div><div id="library-list" class="library-list"></div></section>
+      <section id="history-view" class="view hidden"><div class="page-intro"><div class="eyebrow">A RECORD OF DISCOVERY</div><h1>Saved research.</h1><p>Return to your questions, findings, and the evidence behind them.</p></div><div id="history-list"></div></section>
+      <footer class="main-footer"><span>RESEARCH ATLAS</span><span>Question carefully. Cite clearly.</span><a href="/docs" target="_blank" rel="noopener">API reference ↗</a></footer>
+    </main>
+  </div>
+  <dialog id="note-dialog"><form id="note-form"><div class="dialog-heading"><h2>Add a text source</h2><button type="button" class="icon-button" id="close-note" aria-label="Close">×</button></div><label for="note-title">Source title</label><input id="note-title" required maxlength="200" placeholder="e.g. Literature review notes"><label for="note-text">Content</label><textarea id="note-text" required minlength="30" maxlength="200000" rows="10" placeholder="Paste your source text here…"></textarea><button class="primary" type="submit">Add to library ↗</button></form></dialog>
+  <div id="toast" role="status" class="toast hidden"></div>
+</body>
+</html>

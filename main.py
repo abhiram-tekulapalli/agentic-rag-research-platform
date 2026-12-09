@@ -1,11 +1,16 @@
-# This code imports our Semantic Scholar search function, searches for papers about federated learning, and prints the number and basic details of the returned papers.
-from src.retrieval.semantic_scholar import search_papers
+"""Start the local Research Atlas application."""
+import argparse
 
-results = search_papers("federated learning", limit=5)
 
-print("Total matching papers:", results["total"])
+def main():
+    import uvicorn
 
-for paper in results["data"]:
-    print("\nTitle:", paper["title"])
-    print("Year:", paper["year"])
-    print("Abstract:", paper["abstract"])
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--host", default="127.0.0.1")
+    parser.add_argument("--port", type=int, default=8000)
+    args = parser.parse_args()
+    uvicorn.run("app.api:app", host=args.host, port=args.port)
+
+
+if __name__ == "__main__":
+    main()

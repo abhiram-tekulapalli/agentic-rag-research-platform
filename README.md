@@ -20,7 +20,7 @@
 
 A **local research workspace** that combines uploaded documents and web evidence into cited reports. Ask a question, inspect the research trail, open each supporting excerpt, and export the report.
 
-**Current status:** Working single-user application. Document research works without API keys. AI-written synthesis and broad web search require provider configuration. This is a tested foundation, not a claim of production readiness or perfect factual accuracy.
+**Current status:** Working single-user application. Document research works without API keys. AI-written synthesis and broad web search require provider configuration. This is a tested foundation, not a claim of production readiness or perfect factual accuracy. Licensed under the MIT License (see `LICENSE`).
 
 ---
 
@@ -119,7 +119,7 @@ The default is **lexical RAG**: retrieval based on text matches rather than embe
 .venv-platform\Scripts\python.exe -m pip install -r requirements-semantic.txt
 ```
 
-Then set `RETRIEVAL_MODE=hybrid` and restart. The first query downloads the embedding model and can take longer.
+Then set `RETRIEVAL_MODE=hybrid` and restart. The first query downloads the embedding model and can take longer. Invalid values are rejected at startup, and upload limits can be overridden with `MAX_UPLOAD_BYTES` / `MAX_DOCUMENT_CHARS`.
 
 ---
 
@@ -159,10 +159,10 @@ The regression suite uses temporary databases and mocked providers; no model cha
 ## 🛡️ Boundaries
 
 - **Local single-user app**: No login, tenant isolation, public deployment, or team sharing yet
-- **Concurrency**: Up to two running and two queued research jobs
-- **Upload limits**: 10 MB, 200,000 extracted characters, 300 PDF pages
+- **Concurrency**: Up to two running and two queued (four accepted) research jobs
+- **Upload limits**: 10 MB, 200,000 extracted characters, 300 PDF pages (overridable via `MAX_UPLOAD_BYTES` and `MAX_DOCUMENT_CHARS`)
 - **Web evidence**: Provider excerpts only (Wikipedia intros, scholarly abstracts)
-- **Citation checks**: Verify IDs and verbatim quote presence — they don't prove logical entailment
+- **Citation checks**: Verify IDs and verbatim quote presence — they don't prove logical entailment. Findings that fail the check are dropped individually; the remaining verified findings are kept.
 - **Public deployment** requires: authentication, isolated storage, durable job infrastructure, operational monitoring, and independent security/retrieval evaluation
 
 ---
